@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- GAME BALON (AWAL) --- */
+        #game-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 10vh;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        #instruction {
+            position: absolute;
+            top: 10%;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff4757;
+            text-shadow: 2px 2px white;
+            animation: bounce 2s infinite;
+        }
+
+        .balloon-container {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            height: 300px;
+            align-items: flex-start;
+        }
+
+        .balloon {
+            width: 60px;
+            height: 75px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            position: relative;
+            animation: float 3s ease-in-out infinite alternate;
+            box-shadow: inset -5px -5px rgba(0,0,0,0.1), 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Warna Balon Warni-Warni */
+        .b1 { background-color: #ff4757; animation-delay: 0s; }
+        .b2 { background-color: #2ed573; animation-delay: 0.5s; }
+        .b3 { background-color: #1e90ff; animation-delay: 0.2s; }
+        .b4 { background-color: #ffa502; animation-delay: 0.7s; }
+        .b5 { background-color: #9b59b6; animation-delay: 0.4s; }
+
+        /* Tali Balon */
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            width: 2px;
+            height: 80px;
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        #gift-box {
+            font-size: 70px;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: absolute;
+            bottom: -90px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 101;
+            cursor: pointer;
+        }
+
+        .gift-fall {
+            animation: fallDown 1s forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(-3deg); }
+            100% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fallDown {
+            0% { bottom: 150px; transform: translateX(-50%) scale(1); }
+            70% { bottom: -20px; transform: translateX(-50%) scale(1.2); }
+            100% { bottom: -10px; transform: translateX(-50%) scale(1); font-size: 90px;}
+        }
+
+        /* --- KONTEN UTAMA (SETELAH KADO TERBUKA) --- */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            max-width: 500px;
+            width: 90%;
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4757;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 200px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease-out;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #btn-yes {
+            background: linear-gradient(45deg, #2ed573, #7bed9f);
+            color: white;
+        }
+
+        #btn-no {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            position: relative;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/123/123.wav" type="audio/wav">
+    </audio>
+
+    <div id="game-layer">
+        <div id="instruction">🎈 Pecahkan 5 Balon untuk Membuka Kado! 🎈</div>
+        <div class="balloon-container">
+            <div class="balloon b1" onclick="popBalloon(this)"></div>
+            <div class="balloon b2" onclick="popBalloon(this)"></div>
+            <div class="balloon b3" onclick="popBalloon(this)"></div>
+            <div class="balloon b4" onclick="popBalloon(this)"></div>
+            <div class="balloon b5" onclick="popBalloon(this)"></div>
+            <div id="gift-box">🎁</div>
+        </div>
+    </div>
+
+    <div class="container" id="main-content">
+        <h1 id="title">Selamat Ulang Tahun! 🥳🎂</h1>
+        <p id="message">Semoga panjang umur, sehat selalu, murah rezeki, dan semua impianmu bisa tercapai ya! ✨<br><br>Anyway... Mau kado gak nih? 🎁</p>
+        
+        <div class="btn-container">
+            <button id="btn-yes" onclick="clickYes()">Mau!</button>
+            <button id="btn-no" onmouseover="moveNoButton()" onclick="moveNoButton()">Engga</button>
+        </div>
+    </div>
+
+    <script>
+        let poppedCount = 0;
+        const totalBalloons = 5;
+        
+        let noScale = 1;
+        let noFontSize = 18;
+
+        const music = document.getElementById('bg-music');
+        const gameLayer = document.getElementById('game-layer');
+        const giftBox = document.getElementById('gift-box');
+        const mainContent = document.getElementById('main-content');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+
+        // Fungsi Pecahkan Balon
+        function popBalloon(balloon) {
+            if (poppedCount === 0) {
+                music.play().catch(e => console.log("Musik butuh izin interaksi"));
+            }
+
+            balloon.style.visibility = 'hidden';
+            poppedCount++;
+
+            if (poppedCount === totalBalloons) {
+                document.getElementById('instruction').innerText = "Klik Kadonya! 👇";
+                giftBox.classList.add('gift-fall');
+            }
+        }
+
+        // Fungsi klik kado jatuh
+        giftBox.onclick = function() {
+            if (poppedCount === totalBalloons) {
+                giftBox.innerHTML = "💥🔓";
+                setTimeout(() => {
+                    gameLayer.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                    }, 50);
+                }, 500);
+            }
+        };
+
+        // Fungsi saat tombol ENGGA didekati/diklik (Pindah-pindah posisi dan MEMBESAR)
+        function moveNoButton() {
+            const container = document.querySelector('.btn-container');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+
+            // SEKARANG TOMBOL ENGGA YANG MEMBESAR
+            noScale += 0.4;
+            noFontSize += 5;
+            btnNo.style.transform = `scale(${noScale})`;
+            btnNo.style.fontSize = noFontSize + 'px';
+        }
+
+        // Fungsi saat tombol MAU (Iya) diklik
+        function clickYes() {
+            document.getElementById('title').innerText = "Yeeaaay! 🎉❤️";
+            document.getElementById('message').innerText = "Silahkan screenshot bagian ini, lalu kirim ke WhatsApp aku buat tagih kadonya ya! Hahaha 🤪✨";
+            
+            // Sesuai request: ketika klik iya, tombolnya langsung hilang semua
+            btnNo.style.display = 'none';
+            btnYes.style.display = 'none';
+        }
+    </script>
+</body>
+  </html>
+  
